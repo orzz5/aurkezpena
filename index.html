@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nola Funtzionatzen Du Ordenagailu Batek? | Nire Aurkezpena</title>
+    <meta name="description" content="Ordenagailuen funtzionamendua modu erraz eta interaktiboan azaldua. Ikasi zer den prozesadorea, RAM memoria eta gehiago.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background animations -->
+    <div class="bg-glow"></div>
+    <div class="bg-grid"></div>
+
+    <!-- Main Container -->
+    <main id="presentation-container">
+        
+        <!-- Navigation Header -->
+        <header class="app-header">
+            <div class="logo">
+                <i class="fa-solid fa-microchip pulse-icon"></i>
+                <span>Ordenagailuen <strong>Mundua</strong></span>
+            </div>
+            <nav class="nav-slides">
+                <button class="nav-btn active" data-target="slide-welcome">Hasiera</button>
+                <button class="nav-btn" data-target="slide-motherboard">Plaka Nagusia</button>
+                <button class="nav-btn" data-target="slide-details">Osagaiak</button>
+                <button class="nav-btn" data-target="slide-game">Mini-Jokoa</button>
+            </nav>
+        </header>
+
+        <!-- Slide 1: Welcome -->
+        <section id="slide-welcome" class="slide active-slide">
+            <div class="slide-content welcome-hero">
+                <div class="hero-text">
+                    <span class="badge">Hasiberrientzako Gida</span>
+                    <h1>Nola funtzionatzen du <span class="gradient-text">ordenagailu batak</span> barnealdetik?</h1>
+                    <p>Ordenagailuak misteriotsuak dirudite, baina oso errazak dira ulertzen sukalde batekin edo gure gorputzarekin konparatzen baditugu. Sartu eta ezagutu barruan ezkutatzen dena modu dibertigarri eta interaktiboan!</p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary next-slide-trigger" data-target="slide-motherboard">
+                            Hasi Esploratzen <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="floating-pc">
+                        <div class="pc-case">
+                            <i class="fa-solid fa-desktop pc-icon"></i>
+                            <div class="lines">
+                                <div class="line"></div>
+                                <div class="line"></div>
+                                <div class="line"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 2: Interactive Motherboard -->
+        <section id="slide-motherboard" class="slide">
+            <div class="slide-content motherboard-layout">
+                <div class="mb-sidebar">
+                    <h2>Plaka Nagusia (Motherboard)</h2>
+                    <span class="subtitle">Ordenagailuaren "Nerbio-Sistema"</span>
+                    <p class="mb-desc">Plaka nagusia beste osagai guztiak konektatzen diren zirkuitu-plaka handia da. Hura gabe, piezak ezingo lirateke elkarrekin komunikatu.</p>
+                    
+                    <div class="instruction-box">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <p><strong>Egin klik edo jarri sagua gainean</strong> osagaien gainean beren funtzioak ezagutzeko eta hurbiltzeko (zoom).</p>
+                    </div>
+
+                    <!-- Component Details Card (changes dynamically on hover/click) -->
+                    <div id="dynamic-component-card" class="component-card-overlay">
+                        <div class="card-placeholder">
+                            <i class="fa-solid fa-hand-pointer tap-animation"></i>
+                            <p>Hautatu plaka nagusiko osagai bat...</p>
+                        </div>
+                        <div class="card-data hidden">
+                            <div class="card-header">
+                                <i class="component-icon fa-solid fa-microchip"></i>
+                                <div>
+                                    <h3 class="component-title">CPU (Prozesadorea)</h3>
+                                    <span class="component-analogy">Ordenagailuaren Garuna</span>
+                                </div>
+                            </div>
+                            <p class="component-description">Laster azalduko da...</p>
+                            <div class="card-footer">
+                                <button class="btn btn-sm btn-outline learn-more-btn">
+                                    Gehiago Ikasi <i class="fa-solid fa-angle-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-canvas-container">
+                    <div class="motherboard-board" id="motherboard">
+                        <!-- Neon pathways on the motherboard -->
+                        <svg class="circuit-lines" viewBox="0 0 600 600">
+                            <path d="M 120 150 L 300 150 L 300 220" class="neon-line line-1" />
+                            <path d="M 420 150 L 300 150" class="neon-line line-2" />
+                            <path d="M 300 380 L 300 450 L 220 450" class="neon-line line-3" />
+                            <path d="M 300 380 L 450 380 L 450 480" class="neon-line line-4" />
+                            <path d="M 150 250 L 220 250" class="neon-line line-5" />
+                        </svg>
+
+                        <!-- CPU Socket & CPU -->
+                        <div class="mb-component CPU" data-comp="cpu" style="top: 35%; left: 28%; width: 18%; height: 18%;">
+                            <div class="comp-inner">
+                                <span class="comp-label">CPU (Prozesadorea)</span>
+                            </div>
+                        </div>
+
+                        <!-- RAM Slots (Upper) -->
+                        <div class="mb-component RAM" data-comp="ram" style="top: 18%; left: 22%; width: 32%; height: 10%;">
+                            <div class="comp-inner">
+                                <span class="comp-label">RAM Memoria (Goi)</span>
+                            </div>
+                        </div>
+
+                        <!-- RAM Slots (Lower) -->
+                        <div class="mb-component RAM" data-comp="ram" style="top: 58%; left: 22%; width: 32%; height: 10%;">
+                            <div class="comp-inner">
+                                <span class="comp-label">RAM Memoria (Behe)</span>
+                            </div>
+                        </div>
+
+                        <!-- GPU Slot & Graphics Card -->
+                        <div class="mb-component GPU" data-comp="gpu" style="top: 76%; left: 12%; width: 38%; height: 15%;">
+                            <div class="comp-inner">
+                                <span class="comp-label">GPU (Txartel Grafikoa)</span>
+                            </div>
+                        </div>
+
+                        <!-- SSD (Storage) -->
+                        <div class="mb-component STORAGE" data-comp="storage" style="top: 45%; left: 56%; width: 22%; height: 35%;">
+                            <div class="comp-inner">
+                                <span class="comp-label">SSD / Biltegiratzea</span>
+                            </div>
+                        </div>
+
+                        <!-- Power Supply Unit (PSU) Connector area -->
+                        <div class="mb-component PSU" data-comp="psu" style="top: 2%; left: 34%; width: 12%; height: 15%;">
+                            <div class="comp-inner">
+                                <span class="comp-label">PSU (Energia Iturria)</span>
+                            </div>
+                        </div>
+
+                        <!-- Cooling Fan (Chassis cooling) -->
+                        <div class="mb-component COOLING" data-comp="cooling" style="top: 30%; left: 15%; width: 10%; height: 42%;">
+                            <div class="comp-inner">
+                                <span class="comp-label">Hozte Sistema</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 3: Component Details Explorer -->
+        <section id="slide-details" class="slide">
+            <div class="slide-content details-explorer">
+                <div class="explorer-tabs">
+                    <button class="tab-btn active" data-tab="cpu"><i class="fa-solid fa-microchip"></i> CPU</button>
+                    <button class="tab-btn" data-tab="ram"><i class="fa-solid fa-memory"></i> RAM</button>
+                    <button class="tab-btn" data-tab="gpu"><i class="fa-solid fa-gamepad"></i> GPU / Grafikoa</button>
+                    <button class="tab-btn" data-tab="storage"><i class="fa-solid fa-database"></i> Biltegiratzea</button>
+                    <button class="tab-btn" data-tab="psu"><i class="fa-solid fa-plug"></i> Energia</button>
+                    <button class="tab-btn" data-tab="cooling"><i class="fa-solid fa-snowflake"></i> Hoztea</button>
+                </div>
+
+                <div class="explorer-viewport">
+                    <!-- CPU Tab Panel -->
+                    <div class="tab-panel active" id="panel-cpu">
+                        <div class="panel-layout">
+                            <div class="panel-info">
+                                <span class="analogy-badge"><i class="fa-solid fa-brain"></i> Ordenagailuaren Garuna</span>
+                                <h2>CPU (Prozesadorea)</h2>
+                                <p class="lead">Central Processing Unit (Prozesatzeko Unitate Zentrala)</p>
+                                
+                                <div class="explanation-section">
+                                    <h3>Zer egiten du?</h3>
+                                    <p>CPUak ordenagailuko argibide guztiak irakurtzen eta exekutatzen ditu. Saguari klik egiten diozunean edo bideo bat irekitzen duzunean, CPUak kalkulu matematiko azkarrak egiten ditu hori gerta dadin.</p>
+                                </div>
+
+                                <div class="analogy-box">
+                                    <h4><i class="fa-solid fa-lightbulb"></i> Sukaldeko Analogia</h4>
+                                    <p>Sukalde batean, CPUa <strong>sukaldari burua</strong> da. Errezetak irakurtzen ditu eta osagaiak nola prestatu eta zer egin erabikitzen du.</p>
+                                </div>
+                            </div>
+                            <div class="panel-visual">
+                                <div class="visual-wrapper">
+                                    <img src="images/cpu.png" alt="CPU Prozesadorea" class="real-component-img">
+                                    <div class="stat-bars">
+                                        <div class="stat-bar">
+                                            <span>Abiadura (GHz)</span>
+                                            <div class="bar"><div class="fill" style="width: 85%;"></div></div>
+                                        </div>
+                                        <div class="stat-bar">
+                                            <span>Kalkulu-Ahalmena</span>
+                                            <div class="bar"><div class="fill" style="width: 95%;"></div></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RAM Tab Panel -->
+                    <div class="tab-panel" id="panel-ram">
+                        <div class="panel-layout">
+                            <div class="panel-info">
+                                <span class="analogy-badge"><i class="fa-solid fa-note-sticky"></i> Epe Motzeko Memoria</span>
+                                <h2>RAM Memoria</h2>
+                                <p class="lead">Random Access Memory (Ausazko Sarbidedun Memoria)</p>
+                                
+                                <div class="explanation-section">
+                                    <h3>Zer egiten du?</h3>
+                                    <p>RAM memoriak ordenagailuak une horretan martxan dituen programen datuak gordetzen ditu. Adibidez, web nabigatzailean irekita dituzun fitxak hemen daude. Oso azkarra da, baina ordenagailua itzaltzean, RAMa erabat hustu egiten da.</p>
+                                </div>
+
+                                <div class="analogy-box">
+                                    <h4><i class="fa-solid fa-lightbulb"></i> Sukaldeko Analogia</h4>
+                                    <p>RAMa sukaldariaren <strong>lan-mahaia</strong> da. Sukaldariak unean behar dituen osagaiak jartzen ditu bertan, azkar eskura izateko. Mahaia handiagoa bada, plater gehiago prestatu ditzake aldi berean (multitasking).</p>
+                                </div>
+                            </div>
+                            <div class="panel-visual">
+                                <div class="visual-wrapper">
+                                    <img src="images/ram.png" alt="RAM Memoria" class="real-component-img">
+                                    <div class="stat-bars">
+                                        <div class="stat-bar">
+                                            <span>Komunikazio Abiadura</span>
+                                            <div class="bar"><div class="fill" style="width: 90%;"></div></div>
+                                        </div>
+                                        <div class="stat-bar">
+                                            <span>Aldi Bereko Atazak (Multitask)</span>
+                                            <div class="bar"><div class="fill" style="width: 80%;"></div></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- GPU Tab Panel -->
+                    <div class="tab-panel" id="panel-gpu">
+                        <div class="panel-layout">
+                            <div class="panel-info">
+                                <span class="analogy-badge"><i class="fa-solid fa-palette"></i> Artista / Margolaria</span>
+                                <h2>GPU (Txartel Grafikoa)</h2>
+                                <p class="lead">Graphics Processing Unit (Prozesatze Grafikorako Unitatea)</p>
+                                
+                                <div class="explanation-section">
+                                    <h3>Zer egiten du?</h3>
+                                    <p>Bideojokoetan aritzean, 3D irudiak sortzean edo bideoak ikustean, irudi konplexu horiek marrazteaz arduratzen den motor espezializatua da GPUa. Pantailako milioika pixelak aldi berean kalkulatu eta marrazten ditu.</p>
+                                </div>
+
+                                <div class="analogy-box">
+                                    <h4><i class="fa-solid fa-lightbulb"></i> Sukaldeko Analogia</h4>
+                                    <p>GPUa sukaldeko <strong>plateren apaintzaile artistikoa</strong> da. Plater bakoitzak itxura ikusgarria eta profesionala izan dezan arduratzen da, sukaldari nagusiari lan hori aurrezten dion bitartean.</p>
+                                </div>
+                            </div>
+                            <div class="panel-visual">
+                                <div class="visual-wrapper">
+                                    <img src="images/gpu.png" alt="GPU Txartel Grafikoa" class="real-component-img">
+                                    <div class="stat-bars">
+                                        <div class="stat-bar">
+                                            <span>3D Renderizazioa</span>
+                                            <div class="bar"><div class="fill" style="width: 95%;"></div></div>
+                                        </div>
+                                        <div class="stat-bar">
+                                            <span>Pixel Kalkuluak</span>
+                                            <div class="bar"><div class="fill" style="width: 98%;"></div></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Storage Tab Panel -->
+                    <div class="tab-panel" id="panel-storage">
+                        <div class="panel-layout">
+                            <div class="panel-info">
+                                <span class="analogy-badge"><i class="fa-solid fa-box-archive"></i> Epe Luzeko Memoria</span>
+                                <h2>SSD / HDD (Biltegiratzea)</h2>
+                                <p class="lead">Solid State Drive / Hard Disk Drive (Egoera Solidozko Unitatea)</p>
+                                
+                                <div class="explanation-section">
+                                    <h3>Zer egiten du?</h3>
+                                    <p>Hemen gordetzen dira zure argazki, bideo, joko eta sistema eragile (Windows adibidez) guztiak. RAMa ez bezala, ordenagailua itzali arren, fitxategiak betirako geratzen dira bertan gordeta, zuk ezabatu arte.</p>
+                                </div>
+
+                                <div class="analogy-box">
+                                    <h4><i class="fa-solid fa-lightbulb"></i> Sukaldeko Analogia</h4>
+                                    <p>Biltegiratzea sukaldeko <strong>despentsa edo hozkailua</strong> da. Osagai guztiak (fitxategiak) bertan gordetzen dira epe luzerako. Despentsatik lan-mahaira (RAM) pasatzen dira erabili nahi direnean.</p>
+                                </div>
+                            </div>
+                            <div class="panel-visual">
+                                <div class="visual-wrapper">
+                                    <img src="https://images.unsplash.com/photo-1591405351990-4726e331f141?w=500&auto=format&fit=crop" alt="SSD Biltegiratzea" class="real-component-img">
+                                    <div class="stat-bars">
+                                        <div class="stat-bar">
+                                            <span>Kapacitatea (Datu kopurua)</span>
+                                            <div class="bar"><div class="fill" style="width: 90%;"></div></div>
+                                        </div>
+                                        <div class="stat-bar">
+                                            <span>Iraunkortasuna (Itzali arren)</span>
+                                            <div class="bar"><div class="fill" style="width: 100%;"></div></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PSU Tab Panel -->
+                    <div class="tab-panel" id="panel-psu">
+                        <div class="panel-layout">
+                            <div class="panel-info">
+                                <span class="analogy-badge"><i class="fa-solid fa-heart-beat"></i> Bihotza eta Odola</span>
+                                <h2>PSU (Energia Iturria)</h2>
+                                <p class="lead">Power Supply Unit (Elikadura Iturria)</p>
+                                
+                                <div class="explanation-section">
+                                    <h3>Zer egiten du?</h3>
+                                    <p>Hormako entxufetik datorren elektrizitatea hartu eta ordenagailuko osagaiek behar duten korronte egoki bihurtzen du. Pieza bakoitzari bere kableen bidez bidaltzen dio behar duen indar zehatza.</p>
+                                </div>
+
+                                <div class="analogy-box">
+                                    <h4><i class="fa-solid fa-lightbulb"></i> Sukaldeko Analogia</h4>
+                                    <p>Energia iturria sukaldeko <strong>gas eta argindar hornidura</strong> da. Hura gabe, ez labeak, ez suek, ezta irabiagailuek ere ezingo lukete funtzionatu.</p>
+                                </div>
+                            </div>
+                            <div class="panel-visual">
+                                <div class="visual-wrapper">
+                                    <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=500&auto=format&fit=crop" alt="PSU Energia Iturria" class="real-component-img">
+                                    <div class="stat-bars">
+                                        <div class="stat-bar">
+                                            <span>Energia Banaketa</span>
+                                            <div class="bar"><div class="fill" style="width: 95%;"></div></div>
+                                        </div>
+                                        <div class="stat-bar">
+                                            <span>Segurtasun Babesak</span>
+                                            <div class="bar"><div class="fill" style="width: 99%;"></div></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cooling Tab Panel -->
+                    <div class="tab-panel" id="panel-cooling">
+                        <div class="panel-layout">
+                            <div class="panel-info">
+                                <span class="analogy-badge"><i class="fa-solid fa-wind"></i> Birikak eta Izerdia</span>
+                                <h2>Hozte Sistema</h2>
+                                <p class="lead">Cooling System (Heatsinks & Fans)</p>
+                                
+                                <div class="explanation-section">
+                                    <h3>Zer egiten du?</h3>
+                                    <p>Prozesadoreak eta txartel grafikoak lan handia egiten dutenean asko berotzen dira. Hozgailuek (haizagailuek eta metal-blokeek) bero hori kanpora ateratzen dute, ordenagailua erre ez dadin.</p>
+                                </div>
+
+                                <div class="analogy-box">
+                                    <h4><i class="fa-solid fa-lightbulb"></i> Sukaldeko Analogia</h4>
+                                    <p>Hozte sistema sukaldeko <strong>ke-kanpaia eta aireztapena</strong> da. Sukaldean kea edo bero gehiegi ez pilatzea ziurtatzen du, lan giro atsegina eta segurua mantenduz.</p>
+                                </div>
+                            </div>
+                            <div class="panel-visual">
+                                <div class="visual-wrapper">
+                                    <img src="https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?w=500&auto=format&fit=crop" alt="Hozte Sistema" class="real-component-img">
+                                    <div class="stat-bars">
+                                        <div class="stat-bar">
+                                            <span>Tenperatura Kontrola</span>
+                                            <div class="bar"><div class="fill" style="width: 90%;"></div></div>
+                                        </div>
+                                        <div class="stat-bar">
+                                            <span>Haize Fluxua</span>
+                                            <div class="bar"><div class="fill" style="width: 85%;"></div></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 4: Interactive Minigame (Build a PC) -->
+        <section id="slide-game" class="slide">
+            <div class="slide-content game-container">
+                <div class="game-info">
+                    <h2>Eraiki Zure Ordenagailua!</h2>
+                    <p>Jarri proban ikasitakoa! Lotu ezkerreko osagai bakoitza eskuineko bere analogia edo azalpen egokiarekin ordenagailua behar bezala muntatzeko.</p>
+                    <div class="game-score">Puntuazioa: <span id="score-val">0</span> / 6</div>
+                    <button class="btn btn-outline" id="reset-game-btn"><i class="fa-solid fa-rotate-right"></i> Berriz Hasi</button>
+                </div>
+
+                <div class="game-play-area">
+                    <div class="game-column" id="components-column">
+                        <h3>Osagaiak</h3>
+                        <div class="drag-item" draggable="true" data-component="cpu" id="drag-cpu">
+                            <i class="fa-solid fa-microchip"></i> CPU (Prozesadorea)
+                        </div>
+                        <div class="drag-item" draggable="true" data-component="ram" id="drag-ram">
+                            <i class="fa-solid fa-memory"></i> RAM Memoria
+                        </div>
+                        <div class="drag-item" draggable="true" data-component="gpu" id="drag-gpu">
+                            <i class="fa-solid fa-gamepad"></i> GPU (Grafikoa)
+                        </div>
+                        <div class="drag-item" draggable="true" data-component="storage" id="drag-storage">
+                            <i class="fa-solid fa-database"></i> SSD / Biltegiratzea
+                        </div>
+                        <div class="drag-item" draggable="true" data-component="psu" id="drag-psu">
+                            <i class="fa-solid fa-plug"></i> PSU (Energia)
+                        </div>
+                        <div class="drag-item" draggable="true" data-component="cooling" id="drag-cooling">
+                            <i class="fa-solid fa-snowflake"></i> Hozgailua
+                        </div>
+                    </div>
+
+                    <div class="game-column" id="analogies-column">
+                        <h3>Funtzioak / Analogiak</h3>
+                        
+                        <div class="drop-zone" data-accept="ram">
+                            <span class="drop-hint">Sukaldeko lan-mahaia (Epe motzeko memoria azkarra)</span>
+                        </div>
+                        <div class="drop-zone" data-accept="gpu">
+                            <span class="drop-hint">Plateren apaintzailea (Pixelak eta bideojokoak marrazten ditu)</span>
+                        </div>
+                        <div class="drop-zone" data-accept="cpu">
+                            <span class="drop-hint">Sukaldari nagusia (Garuna, kalkuluak egiten dituena)</span>
+                        </div>
+                        <div class="drop-zone" data-accept="cooling">
+                            <span class="drop-hint">Ke-kanpaia eta aireztapena (Osagaiak hotz mantentzen ditu)</span>
+                        </div>
+                        <div class="drop-zone" data-accept="storage">
+                            <span class="drop-hint">Hozkailua edo despentsa (Fitxategiak epe luzerako gordetzen ditu)</span>
+                        </div>
+                        <div class="drop-zone" data-accept="psu">
+                            <span class="drop-hint">Gas eta argindar hornidura (Elektrizitatea banatzen du)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Win Modal / Overlay -->
+                <div id="win-message" class="win-card hidden">
+                    <i class="fa-solid fa-circle-check confetti-icon"></i>
+                    <h3>Zorionak!</h3>
+                    <p>Ordenagailu osoa muntatu duzu eta bikain ulertzen duzu osagai bakoitzaren eginkizuna.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Presentation Controls Footer -->
+        <footer class="presentation-controls">
+            <button class="ctrl-btn" id="prev-btn"><i class="fa-solid fa-arrow-left"></i> Aurrekoa</button>
+            <div class="slide-indicator">
+                <span class="dot active" data-slide="0"></span>
+                <span class="dot" data-slide="1"></span>
+                <span class="dot" data-slide="2"></span>
+                <span class="dot" data-slide="3"></span>
+            </div>
+            <button class="ctrl-btn" id="next-btn">Hurrengoa <i class="fa-solid fa-arrow-right"></i></button>
+        </footer>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
