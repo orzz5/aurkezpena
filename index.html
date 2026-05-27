@@ -31,7 +31,6 @@
                 <button class="nav-btn active" data-target="slide-welcome">Hasiera</button>
                 <button class="nav-btn" data-target="slide-motherboard">Plaka Nagusia</button>
                 <button class="nav-btn" data-target="slide-details">Osagaiak</button>
-                <button class="nav-btn" data-target="slide-game">Mini-Jokoa</button>
             </nav>
         </header>
 
@@ -112,49 +111,42 @@
                         </svg>
 
                         <!-- CPU Socket & CPU -->
-                        <div class="mb-component CPU" data-comp="cpu" style="top: 35%; left: 28%; width: 18%; height: 18%;">
+                        <div class="mb-component CPU" data-comp="cpu" style="top: 25%; left: 40%; width: 20%; height: 20%;">
                             <div class="comp-inner">
                                 <span class="comp-label">CPU (Prozesadorea)</span>
                             </div>
                         </div>
 
-                        <!-- RAM Slots (Upper) -->
-                        <div class="mb-component RAM" data-comp="ram" style="top: 18%; left: 22%; width: 32%; height: 10%;">
+                        <!-- RAM Slots -->
+                        <div class="mb-component RAM" data-comp="ram" style="top: 20%; left: 65%; width: 15%; height: 30%;">
                             <div class="comp-inner">
-                                <span class="comp-label">RAM Memoria (Goi)</span>
-                            </div>
-                        </div>
-
-                        <!-- RAM Slots (Lower) -->
-                        <div class="mb-component RAM" data-comp="ram" style="top: 58%; left: 22%; width: 32%; height: 10%;">
-                            <div class="comp-inner">
-                                <span class="comp-label">RAM Memoria (Behe)</span>
+                                <span class="comp-label">RAM Memoria</span>
                             </div>
                         </div>
 
                         <!-- GPU Slot & Graphics Card -->
-                        <div class="mb-component GPU" data-comp="gpu" style="top: 76%; left: 12%; width: 38%; height: 15%;">
+                        <div class="mb-component GPU" data-comp="gpu" style="top: 60%; left: 15%; width: 70%; height: 30%;">
                             <div class="comp-inner">
                                 <span class="comp-label">GPU (Txartel Grafikoa)</span>
                             </div>
                         </div>
 
                         <!-- SSD (Storage) -->
-                        <div class="mb-component STORAGE" data-comp="storage" style="top: 45%; left: 56%; width: 22%; height: 35%;">
+                        <div class="mb-component STORAGE" data-comp="storage" style="top: 48%; left: 45%; width: 15%; height: 10%;">
                             <div class="comp-inner">
                                 <span class="comp-label">SSD / Biltegiratzea</span>
                             </div>
                         </div>
 
                         <!-- Power Supply Unit (PSU) Connector area -->
-                        <div class="mb-component PSU" data-comp="psu" style="top: 2%; left: 34%; width: 12%; height: 15%;">
+                        <div class="mb-component PSU" data-comp="psu" style="top: 20%; left: 85%; width: 10%; height: 25%;">
                             <div class="comp-inner">
                                 <span class="comp-label">PSU (Energia Iturria)</span>
                             </div>
                         </div>
 
-                        <!-- Cooling Fan (Chassis cooling) -->
-                        <div class="mb-component COOLING" data-comp="cooling" style="top: 30%; left: 15%; width: 10%; height: 42%;">
+                        <!-- Cooling (VRM/Chassis Fan Headers) -->
+                        <div class="mb-component COOLING" data-comp="cooling" style="top: 25%; left: 20%; width: 15%; height: 25%;">
                             <div class="comp-inner">
                                 <span class="comp-label">Hozte Sistema</span>
                             </div>
@@ -183,11 +175,16 @@
                             <div class="panel-info">
                                 <span class="analogy-badge"><i class="fa-solid fa-brain"></i> Ordenagailuaren Garuna</span>
                                 <h2>CPU (Prozesadorea)</h2>
-                                <p class="lead">Central Processing Unit (Prozesatzeko Unitate Zentrala)</p>
+                                <p class="lead">Prozesatzeko Unitate Zentrala</p>
                                 
                                 <div class="explanation-section">
                                     <h3>Zer egiten du?</h3>
-                                    <p>CPUak ordenagailuko argibide guztiak irakurtzen eta exekutatzen ditu. Saguari klik egiten diozunean edo bideo bat irekitzen duzunean, CPUak kalkulu matematiko azkarrak egiten ditu hori gerta dadin.</p>
+                                    <p>CPUa ordenagailuaren garuna da. Berak esaten die beste pieza guztiei zer egin behar duten. Zuk saguarekin klik egiten duzunean, CPUak azkar pentsatzen du zer gertatu behar den.</p>
+                                    <p><strong>Marka ezagunenak:</strong> Merkatuko fabrikatzaile nagusiak:</p>
+                                    <ul style="margin-left: 20px; margin-top: 8px; list-style-type: disc;">
+                                        <li><strong>Intel</strong> (adib. Core i5, i7)</li>
+                                        <li><strong>AMD</strong> (adib. Ryzen 5, 7)</li>
+                                    </ul>
                                 </div>
 
                                 <div class="analogy-box">
@@ -223,7 +220,7 @@
                                 
                                 <div class="explanation-section">
                                     <h3>Zer egiten du?</h3>
-                                    <p>RAM memoriak ordenagailuak une horretan martxan dituen programen datuak gordetzen ditu. Adibidez, web nabigatzailean irekita dituzun fitxak hemen daude. Oso azkarra da, baina ordenagailua itzaltzean, RAMa erabat hustu egiten da.</p>
+                                    <p>RAM memoria ordenagailuaren "epe laburreko memoria" da. Momentu horretan erabiltzen ari zaren gauzak gogoratzen ditu (adibidez, orain jolasten ari zaren jokoa). Baina kontuz: ordenagailua itzaltzean, dena ahazten zaio!</p>
                                 </div>
 
                                 <div class="analogy-box">
@@ -259,7 +256,13 @@
                                 
                                 <div class="explanation-section">
                                     <h3>Zer egiten du?</h3>
-                                    <p>Bideojokoetan aritzean, 3D irudiak sortzean edo bideoak ikustean, irudi konplexu horiek marrazteaz arduratzen den motor espezializatua da GPUa. Pantailako milioika pixelak aldi berean kalkulatu eta marrazten ditu.</p>
+                                    <p>GPUa ordenagailuko artista da. Bere lan nagusia pantailan ikusten duzun guztia marraztea da. Bideojoko ikusgarriak eta 3D filmak ikusteko ezinbestekoa da pieza hau.</p>
+                                    <p><strong>Marka ezagunenak:</strong> Txartel grafikoen kasuan, fabrikatzaile ezagunenak hauek dira:</p>
+                                    <ul style="margin-left: 20px; margin-top: 8px; list-style-type: disc;">
+                                        <li><strong>NVIDIA</strong> (GeForce RTX)</li>
+                                        <li><strong>AMD</strong> (Radeon RX)</li>
+                                        <li><strong>Intel</strong> (Intel Arc)</li>
+                                    </ul>
                                 </div>
 
                                 <div class="analogy-box">
@@ -295,7 +298,12 @@
                                 
                                 <div class="explanation-section">
                                     <h3>Zer egiten du?</h3>
-                                    <p>Hemen gordetzen dira zure argazki, bideo, joko eta sistema eragile (Windows adibidez) guztiak. RAMa ez bezala, ordenagailua itzali arren, fitxategiak betirako geratzen dira bertan gordeta, zuk ezabatu arte.</p>
+                                    <p>Hau ordenagailuaren armairua edo motxila da. Hemen gordetzen dira betirako zure argazkiak, bideoak, jokoak eta fitxategiak. Ordenagailua itzali arren, ez da ezer galtzen.</p>
+                                    <p><strong>Mota ohikoenak:</strong></p>
+                                    <ul style="margin-left: 20px; margin-top: 8px; list-style-type: disc;">
+                                        <li><strong>SSD (Solid State Drive):</strong> Askoz azkarragoa da eta modernoa da. Ordenagailua istantean pizten du.</li>
+                                        <li><strong>HDD (Hard Disk Drive):</strong> Disko mekanikoa da, nabarmen motelagoa, baina merkeagoa espazio handia behar denerako.</li>
+                                    </ul>
                                 </div>
 
                                 <div class="analogy-box">
@@ -305,10 +313,10 @@
                             </div>
                             <div class="panel-visual">
                                 <div class="visual-wrapper">
-                                    <img src="https://images.unsplash.com/photo-1591405351990-4726e331f141?w=500&auto=format&fit=crop" alt="SSD Biltegiratzea" class="real-component-img">
+                                    <img src="images/ssd.png" alt="SSD Biltegiratzea" class="real-component-img">
                                     <div class="stat-bars">
                                         <div class="stat-bar">
-                                            <span>Kapacitatea (Datu kopurua)</span>
+                                            <span>Edukiera (Datu kopurua)</span>
                                             <div class="bar"><div class="fill" style="width: 90%;"></div></div>
                                         </div>
                                         <div class="stat-bar">
@@ -327,11 +335,11 @@
                             <div class="panel-info">
                                 <span class="analogy-badge"><i class="fa-solid fa-heart-beat"></i> Bihotza eta Odola</span>
                                 <h2>PSU (Energia Iturria)</h2>
-                                <p class="lead">Power Supply Unit (Elikadura Iturria)</p>
+                                <p class="lead">Elikadura Iturria</p>
                                 
                                 <div class="explanation-section">
                                     <h3>Zer egiten du?</h3>
-                                    <p>Hormako entxufetik datorren elektrizitatea hartu eta ordenagailuko osagaiek behar duten korronte egoki bihurtzen du. Pieza bakoitzari bere kableen bidez bidaltzen dio behar duen indar zehatza.</p>
+                                    <p>Energia iturria ordenagailuaren bihotza da. Entxufetik argindarra hartu eta pieza bakoitzari kable bidez behar duen indarra ematen dio, dena ondo ibiltzeko.</p>
                                 </div>
 
                                 <div class="analogy-box">
@@ -341,7 +349,7 @@
                             </div>
                             <div class="panel-visual">
                                 <div class="visual-wrapper">
-                                    <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=500&auto=format&fit=crop" alt="PSU Energia Iturria" class="real-component-img">
+                                    <img src="images/psu.png" alt="PSU Energia Iturria" class="real-component-img">
                                     <div class="stat-bars">
                                         <div class="stat-bar">
                                             <span>Energia Banaketa</span>
@@ -363,11 +371,11 @@
                             <div class="panel-info">
                                 <span class="analogy-badge"><i class="fa-solid fa-wind"></i> Birikak eta Izerdia</span>
                                 <h2>Hozte Sistema</h2>
-                                <p class="lead">Cooling System (Heatsinks & Fans)</p>
+                                <p class="lead">Hozgailuak eta Haizagailuak</p>
                                 
                                 <div class="explanation-section">
                                     <h3>Zer egiten du?</h3>
-                                    <p>Prozesadoreak eta txartel grafikoak lan handia egiten dutenean asko berotzen dira. Hozgailuek (haizagailuek eta metal-blokeek) bero hori kanpora ateratzen dute, ordenagailua erre ez dadin.</p>
+                                    <p>Ordenagailuak lan asko egiten duenean, izerditu eta berotu egiten da. Haizagailuek ordenagailuari haize freskoa ematen diote, gehiegi berotu eta puskatu ez dadin.</p>
                                 </div>
 
                                 <div class="analogy-box">
@@ -377,7 +385,7 @@
                             </div>
                             <div class="panel-visual">
                                 <div class="visual-wrapper">
-                                    <img src="https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?w=500&auto=format&fit=crop" alt="Hozte Sistema" class="real-component-img">
+                                    <img src="images/cooling.png" alt="Hozte Sistema" class="real-component-img">
                                     <div class="stat-bars">
                                         <div class="stat-bar">
                                             <span>Tenperatura Kontrola</span>
@@ -397,71 +405,6 @@
             </div>
         </section>
 
-        <!-- Slide 4: Interactive Minigame (Build a PC) -->
-        <section id="slide-game" class="slide">
-            <div class="slide-content game-container">
-                <div class="game-info">
-                    <h2>Eraiki Zure Ordenagailua!</h2>
-                    <p>Jarri proban ikasitakoa! Lotu ezkerreko osagai bakoitza eskuineko bere analogia edo azalpen egokiarekin ordenagailua behar bezala muntatzeko.</p>
-                    <div class="game-score">Puntuazioa: <span id="score-val">0</span> / 6</div>
-                    <button class="btn btn-outline" id="reset-game-btn"><i class="fa-solid fa-rotate-right"></i> Berriz Hasi</button>
-                </div>
-
-                <div class="game-play-area">
-                    <div class="game-column" id="components-column">
-                        <h3>Osagaiak</h3>
-                        <div class="drag-item" draggable="true" data-component="cpu" id="drag-cpu">
-                            <i class="fa-solid fa-microchip"></i> CPU (Prozesadorea)
-                        </div>
-                        <div class="drag-item" draggable="true" data-component="ram" id="drag-ram">
-                            <i class="fa-solid fa-memory"></i> RAM Memoria
-                        </div>
-                        <div class="drag-item" draggable="true" data-component="gpu" id="drag-gpu">
-                            <i class="fa-solid fa-gamepad"></i> GPU (Grafikoa)
-                        </div>
-                        <div class="drag-item" draggable="true" data-component="storage" id="drag-storage">
-                            <i class="fa-solid fa-database"></i> SSD / Biltegiratzea
-                        </div>
-                        <div class="drag-item" draggable="true" data-component="psu" id="drag-psu">
-                            <i class="fa-solid fa-plug"></i> PSU (Energia)
-                        </div>
-                        <div class="drag-item" draggable="true" data-component="cooling" id="drag-cooling">
-                            <i class="fa-solid fa-snowflake"></i> Hozgailua
-                        </div>
-                    </div>
-
-                    <div class="game-column" id="analogies-column">
-                        <h3>Funtzioak / Analogiak</h3>
-                        
-                        <div class="drop-zone" data-accept="ram">
-                            <span class="drop-hint">Sukaldeko lan-mahaia (Epe motzeko memoria azkarra)</span>
-                        </div>
-                        <div class="drop-zone" data-accept="gpu">
-                            <span class="drop-hint">Plateren apaintzailea (Pixelak eta bideojokoak marrazten ditu)</span>
-                        </div>
-                        <div class="drop-zone" data-accept="cpu">
-                            <span class="drop-hint">Sukaldari nagusia (Garuna, kalkuluak egiten dituena)</span>
-                        </div>
-                        <div class="drop-zone" data-accept="cooling">
-                            <span class="drop-hint">Ke-kanpaia eta aireztapena (Osagaiak hotz mantentzen ditu)</span>
-                        </div>
-                        <div class="drop-zone" data-accept="storage">
-                            <span class="drop-hint">Hozkailua edo despentsa (Fitxategiak epe luzerako gordetzen ditu)</span>
-                        </div>
-                        <div class="drop-zone" data-accept="psu">
-                            <span class="drop-hint">Gas eta argindar hornidura (Elektrizitatea banatzen du)</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Win Modal / Overlay -->
-                <div id="win-message" class="win-card hidden">
-                    <i class="fa-solid fa-circle-check confetti-icon"></i>
-                    <h3>Zorionak!</h3>
-                    <p>Ordenagailu osoa muntatu duzu eta bikain ulertzen duzu osagai bakoitzaren eginkizuna.</p>
-                </div>
-            </div>
-        </section>
 
         <!-- Presentation Controls Footer -->
         <footer class="presentation-controls">
@@ -470,7 +413,6 @@
                 <span class="dot active" data-slide="0"></span>
                 <span class="dot" data-slide="1"></span>
                 <span class="dot" data-slide="2"></span>
-                <span class="dot" data-slide="3"></span>
             </div>
             <button class="ctrl-btn" id="next-btn">Hurrengoa <i class="fa-solid fa-arrow-right"></i></button>
         </footer>
