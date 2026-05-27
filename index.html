@@ -31,6 +31,7 @@
                 <button class="nav-btn active" data-target="slide-welcome">Hasiera</button>
                 <button class="nav-btn" data-target="slide-motherboard">Plaka Nagusia</button>
                 <button class="nav-btn" data-target="slide-details">Osagaiak</button>
+                <button class="nav-btn" data-target="slide-quiz">Galdetegia</button>
             </nav>
         </header>
 
@@ -39,7 +40,7 @@
             <div class="slide-content welcome-hero">
                 <div class="hero-text">
                     <span class="badge">Hasiberrientzako Gida</span>
-                    <h1>Nola funtzionatzen du <span class="gradient-text">ordenagailu batak</span> barnealdetik?</h1>
+                    <h1>Nola funtzionatzen du <span class="gradient-text">ordenagailu batek</span> barnealdetik?</h1>
                     <p>Ordenagailuak misteriotsuak dirudite, baina oso errazak dira ulertzen sukalde batekin edo gure gorputzarekin konparatzen baditugu. Sartu eta ezagutu barruan ezkutatzen dena modu dibertigarri eta interaktiboan!</p>
                     <div class="hero-actions">
                         <button class="btn btn-primary next-slide-trigger" data-target="slide-motherboard">
@@ -405,6 +406,30 @@
             </div>
         </section>
 
+        <!-- Slide 4: Quiz -->
+        <section id="slide-quiz" class="slide">
+            <div class="slide-content quiz-container">
+                <div class="quiz-header">
+                    <h2>Azken Erronka: Galdetegia</h2>
+                    <p>Erakutsi zer ikasi duzun ordenagailuaren osagaiei buruz!</p>
+                </div>
+                <div id="quiz-ui" class="quiz-body">
+                    <div class="quiz-progress">Galdera <span id="current-q-num">1</span> / <span id="total-q-num">6</span></div>
+                    <h3 id="quiz-question" class="quiz-question-text">Galdera kargatzen...</h3>
+                    <div id="quiz-options" class="quiz-options-grid">
+                        <!-- Options injected via JS -->
+                    </div>
+                    <button id="next-q-btn" class="btn btn-primary hidden" style="margin-top:25px;">Hurrengoa <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+                <div id="quiz-result" class="quiz-body hidden">
+                    <i class="fa-solid fa-trophy" style="font-size: 4rem; color: var(--neon-purple); margin-bottom: 20px;"></i>
+                    <h2>Galdetegia Amaituta!</h2>
+                    <p style="margin: 15px 0;">Zure puntuazioa: <span id="final-score" style="font-weight:bold; font-size: 2rem; color: var(--neon-blue);">0</span> / 6</p>
+                    <button id="restart-quiz-btn" class="btn btn-outline" style="margin-top:15px;"><i class="fa-solid fa-rotate-right"></i> Saiatu berriro</button>
+                </div>
+            </div>
+        </section>
+
 
         <!-- Presentation Controls Footer -->
         <footer class="presentation-controls">
@@ -413,6 +438,7 @@
                 <span class="dot active" data-slide="0"></span>
                 <span class="dot" data-slide="1"></span>
                 <span class="dot" data-slide="2"></span>
+                <span class="dot" data-slide="3"></span>
             </div>
             <button class="ctrl-btn" id="next-btn">Hurrengoa <i class="fa-solid fa-arrow-right"></i></button>
         </footer>

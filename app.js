@@ -52,7 +52,7 @@ const prevBtn = document.getElementById("prev-btn");
 const nextBtn = document.getElementById("next-btn");
 
 let currentSlideIndex = 0;
-const slideSequence = ["slide-welcome", "slide-motherboard", "slide-details"];
+const slideSequence = ["slide-welcome", "slide-motherboard", "slide-details", "slide-quiz"];
 
 // Navigation Controller
 function goToSlide(index) {
@@ -203,6 +203,117 @@ learnMoreBtn.addEventListener("click", () => {
     switchTab(targetTab);
 });
 
+// --- QUIZ LOGIC ---
+const quizData = [
+    {
+        question: "Zein osagai da ordenagailuaren 'garuna'?",
+        options: ["RAM Memoria", "CPU (Prozesadorea)", "GPU (Txartel Grafikoa)", "Energia Iturria"],
+        correct: 1
+    },
+    {
+        question: "Zein memoriak ahazten ditu gauzak ordenagailua itzaltzean?",
+        options: ["SSD Diskoak", "HDD Diskoak", "RAM Memoriak", "Plaka Nagusiak"],
+        correct: 2
+    },
+    {
+        question: "Zerk marrazten ditu bideojokoetako irudiak pantailan?",
+        options: ["GPU (Txartel Grafikoak)", "CPU (Prozesadoreak)", "Hozte Sistemak", "Energia Iturriak"],
+        correct: 0
+    },
+    {
+        question: "Non gordetzen dira zure argazkiak eta jokoak betirako?",
+        options: ["RAM Memorian", "Biltegiratzean (SSD/HDD)", "Prozesadorearen barruan", "Haizagailuan"],
+        correct: 1
+    },
+    {
+        question: "Zein osagaik ematen die argindarra gainerakoei?",
+        options: ["Hozte Sistemak", "Plaka Nagusiak", "PSU (Energia Iturriak)", "Txartel Grafikoak"],
+        correct: 2
+    },
+    {
+        question: "Zergatik behar ditu ordenagailuak haizagailuak?",
+        options: ["Zarata egiteko", "Politiagoa izateko", "Beroa kanpora atera eta ez puskatzeko", "Elektrizitatea sortzeko"],
+        correct: 2
+    }
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+const quizUi = document.getElementById("quiz-ui");
+const quizResult = document.getElementById("quiz-result");
+const questionText = document.getElementById("quiz-question");
+const optionsGrid = document.getElementById("quiz-options");
+const nextQBtn = document.getElementById("next-q-btn");
+const currentQNum = document.getElementById("current-q-num");
+const finalScore = document.getElementById("final-score");
+const restartQuizBtn = document.getElementById("restart-quiz-btn");
+
+function loadQuestion() {
+    const q = quizData[currentQuestion];
+    questionText.textContent = q.question;
+    currentQNum.textContent = currentQuestion + 1;
+    optionsGrid.innerHTML = "";
+    nextQBtn.classList.add("hidden");
+
+    q.options.forEach((opt, index) => {
+        const btn = document.createElement("button");
+        btn.classList.add("quiz-option-btn");
+        btn.textContent = opt;
+        btn.onclick = () => selectOption(index, btn);
+        optionsGrid.appendChild(btn);
+    });
+}
+
+function selectOption(selectedIndex, btn) {
+    const q = quizData[currentQuestion];
+    const allBtns = optionsGrid.querySelectorAll(".quiz-option-btn");
+    
+    // Disable all options
+    allBtns.forEach(b => b.disabled = true);
+
+    if (selectedIndex === q.correct) {
+        btn.classList.add("correct");
+        score++;
+    } else {
+        btn.classList.add("wrong");
+        allBtns[q.correct].classList.add("correct"); // show correct one
+    }
+
+    if (currentQuestion === quizData.length - 1) {
+        nextQBtn.innerHTML = 'Amaitu <i class="fa-solid fa-check"></i>';
+        nextQBtn.classList.remove("hidden");
+    } else {
+        nextQBtn.innerHTML = 'Hurrengoa <i class="fa-solid fa-arrow-right"></i>';
+        nextQBtn.classList.remove("hidden");
+    }
+}
+
+nextQBtn.addEventListener("click", () => {
+    if (currentQuestion === quizData.length - 1) {
+        showResults();
+    } else {
+        currentQuestion++;
+        loadQuestion();
+    }
+});
+
+function showResults() {
+    quizUi.classList.add("hidden");
+    quizResult.classList.remove("hidden");
+    finalScore.textContent = score;
+}
+
+restartQuizBtn.addEventListener("click", () => {
+    currentQuestion = 0;
+    score = 0;
+    quizResult.classList.add("hidden");
+    quizUi.classList.remove("hidden");
+    loadQuestion();
+});
+
+// Init Quiz
+loadQuestion();
 
 // Initial state setups
 goToSlide(0);
