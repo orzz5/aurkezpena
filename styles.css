@@ -74,6 +74,52 @@ body {
     pointer-events: none;
 }
 
+/* Intro Overlay */
+.intro-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(8, 11, 17, 0.4);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    clip-path: circle(150% at 50% 50%);
+    transition: clip-path 2.5s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.intro-overlay.hide {
+    clip-path: circle(0% at 50% 50%);
+}
+
+.intro-content {
+    text-align: center;
+    color: var(--neon-blue);
+    animation: introPulse 2s infinite ease-in-out;
+    transition: opacity 0.4s ease;
+}
+
+.intro-icon {
+    font-size: 4rem;
+    margin-bottom: 15px;
+}
+
+.intro-content h2 {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    letter-spacing: 2px;
+}
+
+@keyframes introPulse {
+    0%, 100% { transform: scale(1); opacity: 0.8; text-shadow: 0 0 10px rgba(0, 240, 255, 0.2); }
+    50% { transform: scale(1.05); opacity: 1; text-shadow: 0 0 20px rgba(0, 240, 255, 0.6); }
+}
+
 /* Main Container */
 #presentation-container {
     width: 95vw;

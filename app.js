@@ -315,5 +315,23 @@ restartQuizBtn.addEventListener("click", () => {
 // Init Quiz
 loadQuestion();
 
+// --- INTRO OVERLAY LOGIC ---
+const introOverlay = document.getElementById("intro-overlay");
+if (introOverlay) {
+    introOverlay.addEventListener("click", () => {
+        // Fade out the content immediately so it feels responsive
+        const content = introOverlay.querySelector(".intro-content");
+        if (content) content.style.opacity = "0";
+
+        // Start animation instantly
+        introOverlay.classList.add("hide");
+        
+        // Remove from DOM after the 2.5s CSS transition completes
+        setTimeout(() => {
+            introOverlay.style.display = "none";
+        }, 2500); 
+    });
+}
+
 // Initial state setups
 goToSlide(0);
